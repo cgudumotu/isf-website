@@ -119,9 +119,14 @@ export function formatEventDate(starts: string, ends?: string): string {
   const sameDay = b && a.y === b.y && a.mo === b.mo && a.d === b.d
   if (b && !sameDay) return `${day(a, false)} to ${day(b, true)}`
 
-  // Date announced, time not settled. Print the date and stop. Inventing a
-  // plausible time would be making a promise on Carol's behalf.
-  if (!a.hasTime || !b || !b.hasTime) return day(a, true)
+  // Date announced, time not settled at all. Print the date and stop.
+  // Inventing a plausible time would be making a promise on Carol's behalf.
+  if (!a.hasTime) return day(a, true)
+
+  // A start time but no finish: say when to turn up and stop there. Some
+  // outings genuinely do not have a planned end, and "6 to 9pm" would be a
+  // guess dressed up as a fact. "from 6pm" says exactly what is known.
+  if (!b || !b.hasTime) return `${day(a, true)} · from ${clock(a.h, a.mi, true)}`
 
   // Within one day: drop the am/pm from the start when both halves match,
   // so it reads "8 to 11am" the way a person says it out loud.

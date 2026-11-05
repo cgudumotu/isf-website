@@ -123,6 +123,12 @@ export default function Gallery() {
                  across the top of the site. That event gets the wider, louder
                  card. The others still register, just without the megaphone. */
               const registerable = Boolean(ev.href)
+              /* Not every RSVP is a web page. Some events are "text Art" or
+                 "DM us", which are sms: / tel: / mailto: links. Those must NOT
+                 open in a new tab: the browser hands them to the phone's
+                 messaging app, and a stray blank tab left behind is just
+                 litter. Only a real http link leaves for the web. */
+              const offsite = Boolean(ev.href && /^https?:/i.test(ev.href))
               /* In group mode the banner points at this page rather than at one
                  event, so no card is singled out and the parallel nights sit
                  side by side as the matched pair they are. */
@@ -188,8 +194,7 @@ export default function Gallery() {
                   <a
                     key={ev.title}
                     href={ev.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(offsite ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className={`group relative flex flex-col gap-3 overflow-hidden rounded-ministry bg-white p-7 shadow-ministry ring-2 ring-coral-300 transition-all duration-300 hover:-translate-y-1 hover:shadow-ministry-lg focus-visible:-translate-y-1 ${isBanner ? 'md:col-span-2' : ''}`}
                   >
                     <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 rule-rainbow" />
@@ -223,16 +228,26 @@ export default function Gallery() {
                         {head}
                         <span className="mt-1 inline-flex w-fit items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-bold tracking-wide text-white shadow-ministry transition-colors duration-200 group-hover:bg-brand-700">
                           {ev.ctaLabel ?? 'Register on Eventbrite'}
-                          {/* the arrow leaving the box is the convention for "this
-                              opens somewhere else", which the new tab makes true */}
-                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-                          </svg>
+                          {/* The arrow leaving a box is the established
+                              convention for "this opens another site", so it
+                              belongs only on a real web link. An RSVP that
+                              opens the phone's messages gets a speech bubble,
+                              because borrowing the wrong icon teaches people
+                              to distrust the right one. */}
+                          {offsite ? (
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                            </svg>
+                          ) : (
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.3-.6L3 21l1.8-5a8.4 8.4 0 0 1-.8-3.6 8.4 8.4 0 0 1 8.4-8.4h.6a8.4 8.4 0 0 1 8 8v.5Z" />
+                            </svg>
+                          )}
                         </span>
                       </span>
                     </span>
 
-                    <span className="sr-only">(opens Eventbrite in a new tab)</span>
+                    {offsite && <span className="sr-only">(opens in a new tab)</span>}
                   </a>
                 )
               }

@@ -91,8 +91,12 @@ export function currentFeature(now: number = Date.now()): LiveFeature | null {
     /* The link comes from the EVENT, so the banner and that event's card
        can never point at two different Eventbrite pages. In group mode it
        points at the events page instead. */
-    href: isGroup ? '/events#upcoming' : event.href!,
-    external: !isGroup,
+    /* A banner link has to work on a laptop as well as a phone. An sms: or
+       tel: RSVP does nothing on a desktop browser, so for those the banner
+       points at the events page, where the card spells out every way to
+       RSVP. Only a real http link is sent straight out. */
+    href: isGroup || !/^https?:/i.test(event.href ?? '') ? '/events#upcoming' : event.href!,
+    external: !isGroup && /^https?:/i.test(event.href ?? ''),
     group: isGroup,
     title: event.title,
     tag: featuredEvent.tag,

@@ -683,6 +683,24 @@ export const gallery = {
       tag: 'Hangout',
       href: 'https://www.eventbrite.com/e/halloween-party-tickets-2003871179641?aff=oddtdtcreator&keep_tld=true',
     },
+    {
+      title: 'Dinner & Dessert Outing',
+      starts: '2026-11-06T18:00',
+      // No finish time announced, so the card prints "from 6pm" rather than
+      // inventing an hour nobody promised.
+      location: 'Cerritos and Artesia',
+      text: "Come and enjoy the Asian food scene in Cerritos and Artesia with us. Chinese, Indian, Japanese, your pick, and the majority student vote wins. Afterwards we'll head to 85C Bakery for boba and snacks. Cost is $10. To RSVP, text Art on 562-606-6160 or DM @isf.beach, and let us know your food of choice and whether you need a ride.",
+      tag: 'Dinner',
+      /* RSVP is by text, not a web page. The card turns this into a one-tap
+         "Text Art to RSVP" button on a phone. */
+      href: 'sms:+15626066160',
+      ctaLabel: 'Text Art to RSVP',
+      poster: {
+        slug: 'cerritos-dinner-dessert',
+        alt: 'Cerritos and Artesia Dinner and Dessert Outing. 6pm Friday, November 6. DM @isf.beach or text Art on 562-606-6160 to RSVP. Illustrated plates of Asian dishes.',
+        ratio: 0.7987,
+      },
+    },
   ],
   cta: {
     title: 'Want to be at the next one?',
@@ -744,19 +762,19 @@ export const featuredEvent = {
      Set to '' to switch the banner off entirely. A title that matches no
      event also shows nothing, so a typo fails visibly rather than
      advertising something the site does not list. */
-  title: 'Halloween Party',
+  title: 'Dinner & Dessert Outing',
 
   tag: 'New',
 
   /** The banner across the top of every page. */
   banner: {
     eyebrow: 'This Friday',
-    title: 'Halloween Party',
+    title: 'Dinner & Dessert Outing',
     /* The date is generated from the event, so it is never typed here and
        can never go stale. `note` is the only part you write: a few words
        on cost, rides, or anything else worth saying in the banner. */
-    note: 'Dinner, candy, costume contest. Rides available',
-    cta: 'Save your spot',
+    note: 'Asian food in Cerritos and Artesia, then boba. $10',
+    cta: 'See the details',
   },
 
   /** Shown when somebody clicks any event that has no link yet. */

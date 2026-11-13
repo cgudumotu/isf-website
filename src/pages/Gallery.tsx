@@ -129,6 +129,9 @@ export default function Gallery() {
                  messaging app, and a stray blank tab left behind is just
                  litter. Only a real http link leaves for the web. */
               const offsite = Boolean(ev.href && /^https?:/i.test(ev.href))
+              /* Wider than it is tall. Decides whether the poster sits beside
+                 the text or above it; see the layout note further down. */
+              const widePoster = Boolean(ev.poster && ev.poster.ratio > 1)
               /* In group mode the banner points at this page rather than at one
                  event, so no card is singled out and the parallel nights sit
                  side by side as the matched pair they are. */
@@ -199,16 +202,23 @@ export default function Gallery() {
                   >
                     <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 rule-rainbow" />
 
-                    {/* The banner card runs the full width of the grid, so a
-                        tall portrait poster goes BESIDE the text rather than
-                        above it. Stacked, the poster alone would fill a phone
-                        screen and push the date and the register button below
-                        the fold, which is the opposite of featuring it.
-                        A half-width card has no room for two columns, so there
-                        the poster sits on top as normal. */}
+                    {/* WHERE THE POSTER GOES depends on its shape, not on
+                        which card it is in.
+
+                        A TALL poster beside the text: squeezed into a narrow
+                        column it still has height to show itself, and stacked
+                        on top it would fill a phone screen on its own and push
+                        the date and the register button below the fold.
+
+                        A WIDE poster above the text, full width: forced into a
+                        280px column a landscape picture becomes a postage
+                        stamp, and the drama that made it worth using is gone.
+
+                        Only the full-width banner card has room for two
+                        columns at all, so a half-width card always stacks. */}
                     <span
                       className={
-                        isBanner
+                        isBanner && !widePoster
                           ? 'flex flex-col gap-6 sm:flex-row sm:items-start'
                           : 'flex flex-col gap-4'
                       }
@@ -216,7 +226,7 @@ export default function Gallery() {
                       {poster && (
                         <span
                           className={
-                            isBanner
+                            isBanner && !widePoster
                               ? 'block w-full shrink-0 sm:w-[240px] md:w-[280px]'
                               : 'block w-full'
                           }

@@ -701,6 +701,31 @@ export const gallery = {
         ratio: 0.7987,
       },
     },
+    {
+      title: 'Success in Work and Life',
+      starts: '2026-11-13T18:00',
+      ends: '2026-11-13T21:00',
+      location: '4455 Stanbridge Avenue, Long Beach 90808',
+      text: 'How do you get a good job in the USA, and what puts you at the front of the line? People who have done it will share the skills, qualities and principles that worked for them. Dinner included, with vegetarian options, plus time to learn and have fun. Need a car ride? Reserve a seat with Art on 562-606-6160 by 12pm Friday, for a 5:30pm pickup from the Beverly Plaza Shuttle Stop or the CSULB student dorms.',
+      tag: 'Dinner',
+      href: 'https://www.eventbrite.com/e/success-in-work-and-life-tickets-2004736460720?aff=oddtdtcreator',
+      bannerNote: 'Free dinner, rides available',
+    },
+    {
+      title: 'Thanksgiving Dinner',
+      starts: '2026-11-21T17:00',
+      ends: '2026-11-21T20:00',
+      location: 'Arbor Road Church, 5336 E. Arbor Road, Long Beach 90808',
+      text: "Join us in celebrating America's best food holiday. Vegetarian options available. We'll learn the history of the holiday, talk about what it means to be thankful, and have some fun with friends. Look for the signs and balloons leading to the entrance at the East parking lot, on the corner of Arbor and Montair. Rides are limited, so reserve a seat with Art on 562-606-6160 by 12pm Saturday, for a 5:00pm pickup from the CSULB International Student Dorm parking lot 1 or Beverly Plaza.",
+      tag: 'Dinner',
+      href: 'https://www.eventbrite.com/e/2004569763123?aff=oddtdtcreator',
+      bannerNote: 'Everyone is welcome',
+      poster: {
+        slug: 'thanksgiving-dinner',
+        alt: 'Thanksgiving Dinner. Everyone is welcome. A roast turkey on a table laid with vegetables, rolls, gravy and pie.',
+        ratio: 1.3595,
+      },
+    },
   ],
   cta: {
     title: 'Want to be at the next one?',
@@ -751,30 +776,36 @@ export const gallery = {
  * ===================================================================== */
 export const featuredEvent = {
   /* WHICH EVENT THE TOP BANNER SHOUTS ABOUT.
-     Put an event title here, copied exactly from gallery.upcoming, and the
-     banner links straight to that event's Eventbrite page.
 
-     Put '*' instead when several events are open at once, as on a Friday
-     with a men's night and a women's night running in parallel. The banner
-     then links to the events page so the visitor picks which one is theirs,
-     rather than the site guessing and being wrong for half of them.
+     'auto' is the setting to leave it on. The banner shows whichever open
+     event is soonest, and moves itself on as each one passes, so there is
+     nothing here to keep up to date. Its wording comes from the event:
+     the title, the generated date, and that event's own `bannerNote`.
 
-     Set to '' to switch the banner off entirely. A title that matches no
-     event also shows nothing, so a typo fails visibly rather than
-     advertising something the site does not list. */
-  title: 'Dinner & Dessert Outing',
+     '*' for several at once, as on a Friday with a men's night and a
+     women's night running in parallel. The banner then links to the events
+     page so the visitor picks which one is theirs, rather than the site
+     guessing and being wrong for half of them.
+
+     An exact event title pins the banner to that one event, for when you
+     want to push something that is not simply the next one up. A title
+     matching no event shows nothing, so a typo fails visibly rather than
+     advertising something the site does not list.
+
+     '' switches the banner off entirely. */
+  title: 'auto',
 
   tag: 'New',
 
   /** The banner across the top of every page. */
   banner: {
-    eyebrow: 'This Friday',
-    title: 'Dinner & Dessert Outing',
-    /* The date is generated from the event, so it is never typed here and
-       can never go stale. `note` is the only part you write: a few words
-       on cost, rides, or anything else worth saying in the banner. */
-    note: 'Asian food in Cerritos and Artesia, then boba. $10',
-    cta: 'See the details',
+    eyebrow: 'Next up',
+    /* `title` and `note` are used ONLY when the setting above names one
+       specific event. On 'auto' and '*' the banner reads both from the
+       event itself, so nothing here can drift out of date. */
+    title: '',
+    note: '',
+    cta: 'Save your spot',
   },
 
   /** Shown when somebody clicks any event that has no link yet. */

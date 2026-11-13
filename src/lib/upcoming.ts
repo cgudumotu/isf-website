@@ -63,6 +63,13 @@ export interface IsfEvent {
   /** Overrides the button label. Defaults to "Register on Eventbrite". */
   ctaLabel?: string
   /**
+   * A few words appended after the date in the top-of-site banner, when
+   * this event is the one being featured. Cost, rides, anything worth
+   * saying in one line. It lives on the event so the banner needs no
+   * separate editing when the featured event changes.
+   */
+  bannerNote?: string
+  /**
    * An optional promo poster for this event, living in /public/events/.
    *
    * `slug` is the filename with no extension, because the site ships the

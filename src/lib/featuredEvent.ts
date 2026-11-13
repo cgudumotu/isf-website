@@ -66,38 +66,61 @@ export interface LiveFeature {
 export function currentFeature(now: number = Date.now()): LiveFeature | null {
   if (!featuredEvent.title) return null // the manual off switch
 
-  /* WHEN TWO EVENTS SHARE THE SLOT
-     ------------------------------
-     Some nights run in parallel, like the men's and women's nights on the
-     same Friday. A banner can only carry one link, and sending every
-     visitor to one of the two would be wrong for half of them. So when
-     `featuredEvent.title` names no single event, the banner instead points
-     at the events page, where both cards are waiting. Let the visitor pick
-     rather than guessing on their behalf. */
+  const all = gallery.upcoming as IsfEvent[]
+  const openNow = all
+    .filter((e) => e.href && !hasEnded(e, now))
+    .slice()
+    .sort((a, b) => a.starts.localeCompare(b.starts))
+
+  /* THREE WAYS TO CHOOSE WHAT THE BANNER SHOUTS ABOUT
+     -------------------------------------------------
+     'auto'  the soonest event that is open for registration. This is the
+             default, and it needs no maintenance: as each event passes,
+             the banner moves itself on to the next one. Nobody has to
+             remember to come back and change a name.
+
+     '*'     several at once. A banner carries one link, so when two nights
+             run in parallel it points at the events page instead and lets
+             the visitor pick, rather than guessing and being wrong for
+             half of them.
+
+     a title names one specific event, for when you want to push something
+             that is not simply the next one up. */
+  const isAuto = featuredEvent.title === 'auto'
   const isGroup = featuredEvent.title === '*'
 
-  const matches = isGroup
-    ? (gallery.upcoming as IsfEvent[]).filter((e) => e.href && !hasEnded(e, now))
-    : (gallery.upcoming as IsfEvent[]).filter((e) => e.title === featuredEvent.title)
+  const event = isAuto || isGroup
+    ? openNow[0]
+    : all.find((e) => e.title === featuredEvent.title)
 
-  const event = matches[0]
   if (!event) return null // nothing to feature: show nothing rather than something wrong
-  if (!isGroup && !event.href) return null // registration isn't open yet
+  if (!event.href) return null // registration isn't open yet
   if (hasEnded(event, now)) return null
 
+  /* Group mode only earns its keep while more than one event is actually
+     open. Once the others have passed, fall back to linking straight to the
+     survivor's page: one fewer click for the same result. */
+  const asGroup = isGroup && openNow.length > 1
+
   const date = formatEventDate(event.starts, event.ends)
-  const note = featuredEvent.banner.note
+  const web = /^https?:/i.test(event.href)
+
+  /* In auto mode the banner's words come from the event, so there is
+     nothing to keep in step by hand. A fixed title is still honoured when
+     one specific event has been named. */
+  const bannerTitle = isAuto || isGroup ? event.title : featuredEvent.banner.title
+  const note = isAuto || isGroup ? event.bannerNote : featuredEvent.banner.note
+
   return {
     /* The link comes from the EVENT, so the banner and that event's card
-       can never point at two different Eventbrite pages. In group mode it
-       points at the events page instead. */
-    /* A banner link has to work on a laptop as well as a phone. An sms: or
-       tel: RSVP does nothing on a desktop browser, so for those the banner
-       points at the events page, where the card spells out every way to
-       RSVP. Only a real http link is sent straight out. */
-    href: isGroup || !/^https?:/i.test(event.href ?? '') ? '/events#upcoming' : event.href!,
-    external: !isGroup && /^https?:/i.test(event.href ?? ''),
-    group: isGroup,
+       can never point at two different Eventbrite pages.
+
+       Two cases send people to the events page instead: group mode, and an
+       sms: or tel: RSVP, which does nothing at all on a desktop browser.
+       A banner has to work on whatever device the reader happens to hold. */
+    href: asGroup || !web ? '/events#upcoming' : event.href,
+    external: !asGroup && web,
+    group: asGroup,
     title: event.title,
     tag: featuredEvent.tag,
     ctaLabel: event.ctaLabel ?? 'Register on Eventbrite',
@@ -105,10 +128,10 @@ export function currentFeature(now: number = Date.now()): LiveFeature | null {
     date,
     banner: {
       eyebrow: featuredEvent.banner.eyebrow,
-      title: featuredEvent.banner.title,
+      title: bannerTitle,
       // The date half is generated; the note is the only part Carol writes.
       detail: note ? `${date} · ${note}` : date,
-      cta: featuredEvent.banner.cta,
+      cta: asGroup ? 'See both events' : featuredEvent.banner.cta,
     },
   }
 }

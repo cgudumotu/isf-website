@@ -731,6 +731,21 @@ export const gallery = {
         ratio: 1.3595,
       },
     },
+    {
+      title: 'Christmas Party',
+      starts: '2026-12-04T18:00',
+      ends: '2026-12-04T21:00',
+      location: '4455 Stanbridge Avenue, Long Beach 90808',
+      text: "Come and enjoy dinner with us, with vegetarian dishes provided, followed by a Christmas program of music and the story of Christmas. We'll also have a gift exchange. Bring something you own that's still in good condition, or buy a gift that costs less than $5, and wrap it. No Christmas wrapping paper? Bring your gift in a bag and we'll help you wrap it. Need a ride? Call or text Carol on 562-609-9678 by 12pm Friday for a 5:30pm pickup from the CSULB International Student Dorm parking lot 1 or the Beverly Plaza shuttle stop. We'll give you a ride home too.",
+      tag: 'Dinner',
+      href: 'https://www.eventbrite.com/e/2005486289478?aff=oddtdtcreator',
+      bannerNote: 'Dinner, music and a gift exchange',
+      poster: {
+        slug: 'christmas-party',
+        alt: 'Christmas decorations: red and gold baubles, lit candles, pine branches, gold snowflakes and a wrapped gift tied with a red ribbon.',
+        ratio: 1.7778,
+      },
+    },
   ],
   cta: {
     title: 'Want to be at the next one?',

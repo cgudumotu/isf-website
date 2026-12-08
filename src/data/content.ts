@@ -746,6 +746,21 @@ export const gallery = {
         ratio: 1.7778,
       },
     },
+    {
+      title: 'Christmas Parade, Pizza & Santa',
+      starts: '2026-12-12T16:30',
+      ends: '2026-12-12T21:00',
+      location: "Sandeepa and Eric's, 2631 Daisy Ave, Long Beach 90806",
+      text: "All the best with finals this week. When you need a break from studying, come and spend an evening with us. We'll watch the Daisy Lane Christmas Parade from Sandeepa and Eric's house, right on the parade route, with marching bands, floats covered in lights and a visit from Santa. Afterwards we'll head inside for pizza, with vegetarian options provided, plus hot chocolate and cookies. Learn some traditional Christmas songs and hear about the symbols of this joyous holiday. Dress warm, because the parade is outdoors and it gets cold once the sun goes down. Need a ride? We'll pick you up at 3:45pm and take you home afterwards. Call or text Art on 562-606-6160 by 12pm Friday. Everyone is welcome, so bring a friend.",
+      tag: 'Hangout',
+      href: 'https://www.eventbrite.com/e/christmas-parade-tickets-2006227213602?aff=oddtdtcreator',
+      bannerNote: 'Parade, pizza and a visit from Santa',
+      poster: {
+        slug: 'christmas-parade',
+        alt: 'A Christmas night parade: glowing reindeer light sculptures on a garland, strings of coloured bulbs overhead, palm trees against a deep blue sky and a crowd watching from the kerb.',
+        ratio: 2,
+      },
+    },
   ],
   cta: {
     title: 'Want to be at the next one?',
